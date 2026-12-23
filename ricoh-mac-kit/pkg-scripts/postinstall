@@ -1,0 +1,12 @@
+#!/bin/sh
+# Adds the driverless print queue. Runs as root from the installer.
+NAME="${RICOH_QUEUE:-Ricoh_Driverless}"
+PPD="/Applications/Ricoh Scan.app/Contents/Resources/Ricoh_Driverless.ppd"
+if lpstat -v "$NAME" >/dev/null 2>&1; then
+    echo "Printer $NAME already exists, leaving it as it is."
+    exit 0
+fi
+# retry-current-job: when the printer drops off WiFi, keep the job and retry instead of pausing the queue
+/usr/sbin/lpadmin -p "$NAME" -D "Ricoh Driverless" -E -v ipp://Ricoh.local:631/ipp/print \
+    -P "${RICOH_PPD:-$PPD}" -o printer-error-policy=retry-current-job || echo "Could not add the printer."
+exit 0

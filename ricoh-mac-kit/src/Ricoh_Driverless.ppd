@@ -1,0 +1,156 @@
+*PPD-Adobe: "4.3"
+*% PPD created by ipp2ppd (v4:Oct 12 2026)
+*FormatVersion: "4.3"
+*FileVersion: "4.0"
+*LanguageVersion: English
+*LanguageEncoding: ISOLatin1
+*PSVersion: "(3010.000) 0"
+*LanguageLevel: "3"
+*FileSystem: False
+*cupsVersion: 2.0
+*cupsModelNumber: 0
+*cupsSNMPSupplies: False
+*APAirPrint: True
+*APAirPrintVersion: 1.5
+*APURFVersion: 1.1
+*% WARNING missing printer-firmware-name and/or printer-firmware-string-version.
+*APScannerVers: "2.5"
+*% WARNING no printer-strings for the language "en"
+*cupsLanguages: "en"
+*cupsIdentifyActions: "flash"
+*APPrinterIconPath: "/Library/Printers/Icons/793C0393-B2CE-43E5-86CA-F70CE3B91AA3.icns"
+*PCFileName: "APRICOHS.PPD"
+*ModelName: "RICOH SP 150SUw"
+*Product: (RICOH SP 150SUw)
+*ShortNickName: "RICOH SP 150SUw"
+*Manufacturer: "RICOH"
+*NickName: "RICOH SP 150SUw-AirPrint"
+*APScannerHost: "Ricoh.local"
+*APScannerPort: 631
+*APScannerRS: "eSCL"
+*APScannerDuplex: "F"
+*APScannerTy: "RICOH SP 150SUw"
+*APScannerMFG: "RICOH"
+*APScannerMDL: "SP 150SUw"
+*APScannerAdminURL: "https://Ricoh.local/setipp.asp"
+*APScannerRepresentation: "https://Ricoh.local/images/pr_3in1_icon128.png"
+*APICADriver: True
+*APScannerModulePath: /System/Library/Image Capture/Devices/AirScanScanner.app
+*APScannerIS: "platen"
+*APScannerPDL: "image/jpeg"
+*APScannerCS: "grayscale,color,binary"
+*Throughput: 18
+*APSupplies: "https://Ricoh.local/setipp.asp"
+*cupsSingleFile: True
+*cupsFilter2: "application/vnd.cups-pdf application/pdf 0 maxsize(32000000) -"
+*cupsFilter: "application/vnd.cups-pdf 0 -"
+*cupsFilter2: "image/urf image/urf 10 -"
+*cupsFilter: "image/urf 10 -"
+*cupsFilter2: "image/jpeg image/jpeg 0 maxsize(16000000) -"
+*cupsFilter: "image/jpeg 0 -"
+*cupsMaxCopies: 999
+*OpenUI *Collate: PickOne
+*OrderDependency: 10 AnySetup *Collate
+*DefaultCollate: False
+*Collate True: "<</Collate true>>setpagedevice"
+*Collate False: "<</Collate false>>setpagedevice"
+*CloseUI: *Collate
+*ColorDevice: False
+*APColorSpaces: true
+*DefaultColorSpace: Gray
+*cupsICCProfile Gray../Grayscale: "/System/Library/ColorSync/Profiles/Generic Gray Gamma 2.2 Profile.icc"
+*OpenUI *ColorModel/Color Mode: PickOne
+*OrderDependency: 10 AnySetup *ColorModel
+*DefaultColorModel: Gray
+*ColorModel Gray/Grayscale: "<</cupsColorSpace 18/cupsBitsPerColor 8/cupsColorOrder 0/cupsCompression 0>>setpagedevice"
+*CloseUI: *ColorModel
+*% WARNING required landscape-orientation-requested-preferred not found. Using default
+*LandscapeOrientation: Plus90
+*% WARNING no URF supported resolutions found.
+*DefaultResolution: 300x300dpi
+*OpenUI *cupsPrintQuality/Quality: PickOne
+*OrderDependency: 10 AnySetup *cupsPrintQuality
+*DefaultcupsPrintQuality: Normal
+*cupsPrintQuality Draft: "<</cupsInteger1 3 /HWResolution[300 300]>>setpagedevice"
+*cupsPrintQuality Normal: "<</cupsInteger1 4 /HWResolution[300 300]>>setpagedevice"
+*cupsPrintQuality High: "<</cupsInteger1 5 /HWResolution[300 300]>>setpagedevice"
+*CloseUI: *cupsPrintQuality
+*cupsBackSide: Normal
+*DefaultOutputOrder: Reverse
+*OpenUI *PageSize/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: A4
+*PageSize 185x260mm: "<</PageSize[524.4094 737.0079]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize A4: "<</PageSize[595.2756 841.8898]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize A5: "<</PageSize[419.5276 595.2756]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize A6: "<</PageSize[297.6378 419.5276]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize B5: "<</PageSize[515.9055 728.5039]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize B6: "<</PageSize[362.8346 515.9055]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize Executive: "<</PageSize[522.0000 756.0000]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize Legal: "<</PageSize[612.0000 1008.0000]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageSize Letter: "<</PageSize[612.0000 792.0000]/ImagingBBox null/Orientation 0>>setpagedevice"
+*CloseUI: *PageSize
+*OpenUI *PageRegion/Media Size: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: A4
+*PageRegion 185x260mm: "<</PageSize[524.4094 737.0079]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion A4: "<</PageSize[595.2756 841.8898]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion A5: "<</PageSize[419.5276 595.2756]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion A6: "<</PageSize[297.6378 419.5276]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion B5: "<</PageSize[515.9055 728.5039]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion B6: "<</PageSize[362.8346 515.9055]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion Executive: "<</PageSize[522.0000 756.0000]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion Legal: "<</PageSize[612.0000 1008.0000]/ImagingBBox null/Orientation 0>>setpagedevice"
+*PageRegion Letter: "<</PageSize[612.0000 792.0000]/ImagingBBox null/Orientation 0>>setpagedevice"
+*CloseUI: *PageRegion
+*DefaultImageableArea: A4
+*DefaultPaperDimension: A4
+*PaperDimension 185x260mm: "524.4094 737.0079"
+*ImageableArea 185x260mm: "11.3386 11.3386 513.0709 725.6693"
+*PaperDimension A4: "595.2756 841.8898"
+*ImageableArea A4: "11.3386 11.3386 583.9370 830.5512"
+*PaperDimension A5: "419.5276 595.2756"
+*ImageableArea A5: "11.3386 11.3386 408.1890 583.9370"
+*PaperDimension A6: "297.6378 419.5276"
+*ImageableArea A6: "11.3386 11.3386 286.2992 408.1890"
+*PaperDimension B5: "515.9055 728.5039"
+*ImageableArea B5: "11.3386 11.3386 504.5669 717.1654"
+*PaperDimension B6: "362.8346 515.9055"
+*ImageableArea B6: "11.3386 11.3386 351.4961 504.5669"
+*PaperDimension Executive: "522.0000 756.0000"
+*ImageableArea Executive: "11.3386 11.3386 510.6614 744.6614"
+*PaperDimension Legal: "612.0000 1008.0000"
+*ImageableArea Legal: "11.3386 11.3386 600.6614 996.6614"
+*PaperDimension Letter: "612.0000 792.0000"
+*ImageableArea Letter: "11.3386 11.3386 600.6614 780.6614"
+*ParamCustomPageSize Width: 1 points 216 612
+*ParamCustomPageSize Height: 2 points 329 1008
+*ParamCustomPageSize WidthOffset: 3 points 0 0
+*ParamCustomPageSize HeightOffset: 4 points 0 0
+*ParamCustomPageSize Orientation: 5 int 0 3
+*CustomPageSize True: ""
+*OpenUI *MediaType/MediaType: PickOne
+*OrderDependency: 10 AnySetup *MediaType
+*MediaType auto: ""
+*MediaType stationery: ""
+*MediaType cardstock: ""
+*MediaType envelope: ""
+*MediaType labels: ""
+*DefaultMediaType: auto
+*CloseUI: *MediaType
+*APPrinterPreset DraftGray_with_Paper_Auto-Detect/Black and White - Draft: "
+	*cupsPrintQuality Draft
+	*ColorModel Gray
+	com.apple.print.preset.graphicsType General
+	com.apple.print.preset.quality draft
+	com.apple.print.preset.media-front-coating autodetect
+	com.apple.print.preset.output-mode monochrome"
+*End
+*APPrinterPreset Gray_with_Paper_Auto-Detect/Black and White: "
+	*cupsPrintQuality Normal
+	*ColorModel Gray
+	com.apple.print.preset.graphicsType General
+	com.apple.print.preset.quality mid
+	com.apple.print.preset.media-front-coating autodetect
+	com.apple.print.preset.output-mode monochrome"
+*End
