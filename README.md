@@ -61,3 +61,7 @@ Do not force quit the app during a scan. Press Cancel, or the scanner can hang.
 The test uses a fake printer on the Mac itself; the real printer is not touched. Technical details are in [HOW-IT-WORKS.md](ricoh-mac-kit/HOW-IT-WORKS.md).
 
 The icon is drawn by `icon/make-icon.swift`; the finished `src/AppIcon.icns` leaves out the 16 and 32 pixel versions, because macOS put those on a gray tile.
+
+## License
+
+[MIT](LICENSE)
