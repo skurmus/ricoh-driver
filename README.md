@@ -22,7 +22,7 @@ Needs an Apple silicon Mac with macOS 13 or later, on the same WiFi as the print
 
 If you clicked Don't Allow by mistake: System Settings, Privacy & Security, Local Network, turn on Ricoh Scan.
 
-The package installs three things: the Ricoh Scan app, the `ricoh` command, and the Ricoh Driverless printer. If a printer named `Ricoh_Driverless` already exists, it is left alone.
+The package installs the Ricoh Scan app, the `ricoh` command, and the Ricoh Driverless printer with a small converter for PDFs the printer cannot read. If Ricoh Driverless is already there from an earlier version, it is updated.
 
 ## Use
 
@@ -44,6 +44,7 @@ Scans are A4, color, one page at a time. The scanner always runs at 300 or 600 d
 | "Cannot find the printer" or "not answering" | Turn the printer off, wait 10 seconds, turn it on, wait a minute |
 | Still not found after that | WiFi may be switched off on the printer: hold its power key for 1 second |
 | "The scanner stayed busy" | Another Mac may be scanning. If not, restart the printer |
+| Red light, and a PDF does not print | Install version 1.3 or later. If it still happens, press the button on the printer, export the page as PNG and print that |
 | Print job waits forever | Restart the printer; the job retries by itself |
 
 Do not force quit the app during a scan. Press Cancel, or the scanner can hang.
@@ -56,9 +57,10 @@ Do not force quit the app during a scan. Press Cancel, or the scanner can hang.
 
     cd ricoh-mac-kit
     sh build.sh
+    python3 tests/filter_test.py "/Library/Printers/Ricoh_Driverless/pdf-compat"
     python3 tests/test.py "/Applications/Ricoh Scan.app/Contents/MacOS/ricoh"
 
-The test uses a fake printer on the Mac itself; the real printer is not touched. Technical details are in [HOW-IT-WORKS.md](ricoh-mac-kit/HOW-IT-WORKS.md).
+The tests use a fake printer on the Mac itself; the real printer is not touched. Technical details are in [HOW-IT-WORKS.md](ricoh-mac-kit/HOW-IT-WORKS.md).
 
 The icon is drawn by `icon/make-icon.swift`; the finished `src/AppIcon.icns` leaves out the 16 and 32 pixel versions, because macOS put those on a gray tile.
 

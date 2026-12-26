@@ -1,12 +1,18 @@
 #!/bin/sh
-# Adds the driverless print queue. Runs as root from the installer.
+# Adds the driverless print queue, or updates the one from an earlier version. Runs as root from the installer.
 NAME="${RICOH_QUEUE:-Ricoh_Driverless}"
-PPD="/Applications/Ricoh Scan.app/Contents/Resources/Ricoh_Driverless.ppd"
-if lpstat -v "$NAME" >/dev/null 2>&1; then
-    echo "Printer $NAME already exists, leaving it as it is."
-    exit 0
-fi
+RESOURCES="${RICOH_RESOURCES:-/Applications/Ricoh Scan.app/Contents/Resources}"
+HELPER="${RICOH_HELPER:-/Library/Printers/Ricoh_Driverless}"
+URI=ipp://Ricoh.local:631/ipp/print
+CURRENT=$(LC_ALL=C lpstat -v "$NAME" 2>/dev/null)
+case "$CURRENT" in
+    ""|*"$URI") ;;
+    *) echo "Printer $NAME belongs to another device, leaving it as it is."; exit 0 ;;
+esac
+# The converter for PDFs the printer cannot read. Without it the queue cannot print, so stop if this fails.
+mkdir -p "$HELPER" && cp "$RESOURCES/pdf-compat" "$HELPER/" && chmod 755 "$HELPER" "$HELPER/pdf-compat" ||
+    { echo "Could not install the converter, leaving the printers as they are."; exit 1; }
 # retry-current-job: when the printer drops off WiFi, keep the job and retry instead of pausing the queue
-/usr/sbin/lpadmin -p "$NAME" -D "Ricoh Driverless" -E -v ipp://Ricoh.local:631/ipp/print \
-    -P "${RICOH_PPD:-$PPD}" -o printer-error-policy=retry-current-job || echo "Could not add the printer."
+/usr/sbin/lpadmin -p "$NAME" -D "Ricoh Driverless" -E -v "$URI" -P "$RESOURCES/Ricoh_Driverless.ppd" \
+    -o printer-error-policy=retry-current-job || echo "Could not set up the printer."
 exit 0

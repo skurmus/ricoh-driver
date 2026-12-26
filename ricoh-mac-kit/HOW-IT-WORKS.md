@@ -1,6 +1,6 @@
 # How the RICOH SP 150SUw works
 
-Everything found from 22 to 24 December 2026. Each part says how sure we are:
+Everything found from 22 to 26 December 2026. Each part says how sure we are:
 
 - **Tested**: seen working on the real printer.
 - **From code**: read out of Ricoh's own Mac software, not yet seen on the printer.
@@ -31,7 +31,7 @@ When asleep it can refuse the first connection. A ping or a second try wakes it.
 
 ### What we use (tested)
 
-`ipp://Ricoh.local:631/ipp/print`. It takes PDF (up to 32 MB), JPEG (up to 16 MB) and URF. A4 default, 4 mm margins. The PDF is passed through untouched. Test page: about 28 seconds, correct.
+`ipp://Ricoh.local:631/ipp/print`. It takes PDF (up to 32 MB), JPEG (up to 16 MB) and URF. A4 default, 4 mm margins. The PDF is passed through untouched, except for the case below. Test page: about 28 seconds, correct.
 
 **Firmware bug that hides this:** `lpadmin -m everywhere` fails with "Unable to create PPD file". macOS asks for `all,media-col-database` in one request and this printer answers with only the second part. The way around it:
 
@@ -40,6 +40,12 @@ When asleep it can refuse the first connection. A ping or a second try wakes it.
     lpadmin -p Ricoh_Driverless -D "Ricoh Driverless" -E -v ipp://Ricoh.local:631/ipp/print -P d.ppd
 
 The result is saved as `src/Ricoh_Driverless.ppd`, so the installer works even when the printer is off.
+
+**PDFs the printer drops:** a PDF with JPEG 2000 images (`/JPXDecode`) made the red light come on; after pressing the button nothing was printed. The printer still reported the job as completed, with 0 pages after about 3 seconds, so the Mac shows no error. Seen twice with one PDF, on 26 December 2026. JPEG 2000 is the likely cause but not proven alone: the same page also had a 1 bit mask.
+
+Since version 1.3 the queue runs every PDF through `/Library/Printers/Ricoh_Driverless/pdf-compat` (source: `filter/pdf-compat.swift`). Pages with JPEG 2000 or JBIG2 images are sent as 600 dpi gray images. All other PDFs pass through byte for byte. The page that failed then printed.
+
+To see what was really sent for a job, fetch it from CUPS with the operation CUPS-Get-Document and look at the `/Filter` entries.
 
 Limits: no toner saving or darkness setting, and grays print dark (80 to 100% look nearly alike). Ricoh's old queue has those settings.
 
@@ -220,6 +226,7 @@ No code from any of them, or from Ricoh, is in this kit.
 | | |
 |---|---|
 | Driverless printing | Real printer |
+| PDF converter | Real printer, 26 December 2026: the PDF that failed twice printed from Preview with version 1.3 installed |
 | Scan protocol, 300 dpi strip | Real printer, with the earlier Python version |
 | Ricoh Scan app and `ricoh` command 1.1, full page at 300 dpi | Real printer, 24 December 2026 |
 | `ricoh` command 1.1, full page at 600 dpi | Real printer, 24 December 2026 |

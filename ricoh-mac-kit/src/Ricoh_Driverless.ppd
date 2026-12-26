@@ -42,8 +42,8 @@
 *Throughput: 18
 *APSupplies: "https://Ricoh.local/setipp.asp"
 *cupsSingleFile: True
-*cupsFilter2: "application/vnd.cups-pdf application/pdf 0 maxsize(32000000) -"
-*cupsFilter: "application/vnd.cups-pdf 0 -"
+*cupsFilter2: "application/vnd.cups-pdf application/pdf 0 maxsize(32000000) /Library/Printers/Ricoh_Driverless/pdf-compat"
+*cupsFilter: "application/vnd.cups-pdf 0 /Library/Printers/Ricoh_Driverless/pdf-compat"
 *cupsFilter2: "image/urf image/urf 10 -"
 *cupsFilter: "image/urf 10 -"
 *cupsFilter2: "image/jpeg image/jpeg 0 maxsize(16000000) -"
